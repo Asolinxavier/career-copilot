@@ -1,0 +1,14 @@
+python-dotenv
+openai
+langchain
+langchain-core
+langchain-text-splitters
+langchain-openai
+langchain-chroma
+langchain-community
+langchain-huggingface
+chromadb
+sentence_transformers
+pypdf
+gradio
+faiss-cpu

@@ -1,0 +1,48 @@
+def generate_career_pdf(
+    candidate_name: str,
+    resume_md: str,
+    job_md: str,
+    gap_md: str,
+    roadmap_md: str,
+    interview_md: str,
+) -> str:
+    """Generate PDF and return the temp file path."""
+    pdf = CareerReportPDF()
+    pdf.set_auto_page_break(auto=True, margin=15)
+    pdf.add_page()
+
+    # Cover page
+    pdf.set_font("Helvetica", "B", 28)
+    pdf.set_text_color(30, 58, 95)
+    pdf.ln(20)
+    pdf.cell(0, 14, "LevelUp AI", align="C", ln=True)
+    pdf.set_font("Helvetica", "B", 20)
+    pdf.set_text_color(46, 134, 193)
+    pdf.cell(0, 10, "Career Copilot Report", align="C", ln=True)
+    pdf.ln(6)
+    pdf.set_font("Helvetica", "", 13)
+    pdf.set_text_color(80, 80, 80)
+    pdf.cell(0, 8, f"Prepared for: {candidate_name}", align="C", ln=True)
+    pdf.ln(30)
+
+    # Sections
+    sections = [
+        ("Resume Analysis",         resume_md),
+        ("Job Requirements",        job_md),
+        ("Skill Gap & ATS Score",   gap_md),
+        ("4-Week Learning Roadmap", roadmap_md),
+        ("Interview Preparation",   interview_md),
+    ]
+    for title, content in sections:
+        pdf.add_page()
+        pdf.section_title(title)
+        pdf.body_text(content or "No data available.")
+
+    # Save to temp file
+    import tempfile
+    tmp = tempfile.NamedTemporaryFile(
+        delete=False, suffix=".pdf",
+        prefix=f"career_report_{candidate_name.replace(' ', '_')}_"
+    )
+    pdf.output(tmp.name)
+    return tmp.name
